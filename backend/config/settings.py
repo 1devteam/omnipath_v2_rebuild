@@ -1,0 +1,74 @@
+"""
+Omnipath Configuration Management
+Centralized configuration with environment variable support and validation.
+"""
+from pydantic_settings import BaseSettings
+from pydantic import Field, validator
+from typing import Optional
+import secrets
+
+
+class Settings(BaseSettings):
+    """Application settings with validation."""
+    
+    # Application
+    APP_NAME: str = "Omnipath"
+    APP_VERSION: str = "2.0.0"
+    DEBUG: bool = False
+    ENVIRONMENT: str = Field(default="development", pattern="^(development|staging|production|testing)$")
+    
+    # Security
+    SECRET_KEY: str = Field(default_factory=lambda: secrets.token_urlsafe(32))
+    JWT_SECRET_KEY: str = Field(default_factory=lambda: secrets.token_urlsafe(32))
+    JWT_ALGORITHM: str = "HS256"
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    JWT_REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+    API_KEY_LENGTH: int = 64
+    
+    # Database
+    DATABASE_URL: str = "postgresql://omnipath:omnipath@localhost:5432/omnipath"
+    DATABASE_POOL_SIZE: int = 20
+    DATABASE_MAX_OVERFLOW: int = 10
+    
+    # Redis (Event Bus & Caching)
+    REDIS_URL: str = "redis://localhost:6379/0"
+    REDIS_MAX_CONNECTIONS: int = 50
+    
+    # Rate Limiting
+    RATE_LIMIT_ENABLED: bool = True
+    RATE_LIMIT_PER_MINUTE: int = 60
+    RATE_LIMIT_PER_HOUR: int = 1000
+    
+    # Agent System
+    MAX_AGENTS_PER_TENANT: int = 100
+    AGENT_EXECUTION_TIMEOUT_SECONDS: int = 300
+    AGENT_MEMORY_LIMIT_MB: int = 512
+    
+    # Audit & Logging
+    AUDIT_LOG_ENABLED: bool = True
+    LOG_LEVEL: str = "INFO"
+    LOG_FORMAT: str = "json"
+    
+    # CORS
+    CORS_ORIGINS: list[str] = ["http://localhost:3000"]
+    CORS_ALLOW_CREDENTIALS: bool = True
+    
+    # Monitoring
+    PROMETHEUS_ENABLED: bool = True
+    PROMETHEUS_PORT: int = 9090
+    
+    @validator("ENVIRONMENT")
+    def validate_environment(cls, v):
+        """Ensure environment is valid."""
+        if v not in ["development", "staging", "production", "testing"]:
+            raise ValueError("Invalid environment")
+        return v
+    
+    class Config:
+        env_file = ".env"
+        env_file_encoding = "utf-8"
+        case_sensitive = True
+
+
+# Global settings instance
+settings = Settings()

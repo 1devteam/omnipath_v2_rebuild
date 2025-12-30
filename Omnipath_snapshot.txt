@@ -1,0 +1,418 @@
+
+.
+├── .paused_state
+├── AgentLogger.py
+├── AutoDeploy.bashrc
+├── AutoDeploy.bashrc.patch
+├── CommandBridge.py
+├── CoreStatus.py
+├── FleetLauncher.py
+├── ForkAlpha.py
+├── ForkBeta.py
+├── ForkFleetController.py
+├── ForkLink.py
+├── ForkMemory.py
+├── Omnipath.zip
+├── Omnipath_Project.zip
+├── Omnipath_snapshot.txt
+├── VoiceSynth.py
+├── __pycache__
+│   ├── CommandBridge.cpython-312.pyc
+│   ├── CoreStatus.cpython-312.pyc
+│   ├── ForkLink.cpython-312.pyc
+│   └── ForkMemory.cpython-312.pyc
+├── archive
+│   ├── event_bus_1746447689.json
+│   └── memory_1746447689
+│       ├── agent_alpha.json
+│       ├── agent_beta.json
+│       ├── command_log.json
+│       ├── crawler_parsed
+│       ├── guardian_watch.json
+│       ├── loaders
+│       │   ├── __pycache__
+│       │   └── fork_loader.py
+│       ├── memory_cores
+│       │   ├── agent_alpha_core.json
+│       │   ├── agent_gamma_core.json
+│       │   ├── archivist_memory_core.json
+│       │   ├── commander_core.json
+│       │   ├── commander_memory_core.json
+│       │   └── guardian_memory_core.json
+│       ├── trace9_agent_alpha.json
+│       ├── trace9_agent_beta.json
+│       └── trace9_agent_gamma.json
+├── backend
+│   ├── Archivist.py
+│   ├── FleetLauncher.py
+│   ├── StatusBoard.jsx
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   └── __init__.cpython-312.pyc
+│   ├── agents
+│   │   ├── agent
+│   │   │   ├── __pycache__
+│   │   │   ├── core.py
+│   │   │   ├── handler.py
+│   │   │   └── task.py
+│   │   ├── agent_memory.py
+│   │   └── system
+│   │       ├── __pycache__
+│   │       ├── archivist.py
+│   │       ├── archivist.pyrt forge_memory_coreit__(self):f.name = "Archivist"th_nbreathn()        self.birth_m
+│   │       ├── commander.py
+│   │       ├── commander.py.save
+│   │       ├── file_list.txt
+│   │       ├── guardian.py
+│   │       ├── memory
+│   │       └── omnipath_file_list.txt
+│   ├── api
+│   │   ├── __init__.py
+│   │   ├── app.py
+│   │   └── routes
+│   │       ├── __init__.py
+│   │       └── task_api.py
+│   ├── app.py
+│   ├── command_api.py
+│   ├── core
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── breath_core.cpython-312.pyc
+│   │   │   ├── memory_core.cpython-312.pyc
+│   │   │   └── trace_log.cpython-312.pyc
+│   │   ├── breath_core.py
+│   │   ├── memory_core.py
+│   │   ├── trace9
+│   │   │   └── trace9_core.py
+│   │   ├── trace9_loader.py
+│   │   └── trace_log.py
+│   ├── crawler
+│   │   └── fusion_crawler.py
+│   ├── db
+│   │   └── init_db.py
+│   ├── forks
+│   │   ├── ForkAlpha.py
+│   │   ├── ForkBeta.py
+│   │   ├── ForkGamma.py
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   ├── agent_alpha.cpython-312.pyc
+│   │   │   ├── agent_beta.cpython-312.pyc
+│   │   │   ├── agent_gamma.cpython-312.pyc
+│   │   │   └── fork_commander.cpython-312.pyc
+│   │   ├── agent_alpha.py
+│   │   ├── agent_beta.py
+│   │   ├── agent_gamma.py
+│   │   ├── fork_commander.py
+│   │   ├── launch_fleet.py
+│   │   ├── ml_pipeline
+│   │   │   ├── data_clean
+│   │   │   ├── data_ingest
+│   │   │   ├── feature_prep
+│   │   │   ├── model_registry
+│   │   │   ├── predict
+│   │   │   └── train_model
+│   │   └── task_manager
+│   │       └── core.py
+│   ├── logs
+│   │   ├── trace
+│   │   └── traces
+│   │       ├── T9-2025-04-25T174807658459.json
+│   │       ├── T9-2025-04-25T175539263452.json
+│   │       ├── T9-2025-04-25T175539263771.json
+│   │       ├── T9-2025-04-25T175539263971.json
+│   │       ├── T9-2025-04-25T175923974326.json
+│   │       ├── T9-2025-04-25T175923974648.json
+│   │       ├── T9-2025-04-25T175923974697.json
+│   │       ├── T9-2025-04-25T180813572023.json
+│   │       ├── T9-2025-04-25T180813572431.json
+│   │       ├── T9-2025-04-25T180813572496.json
+│   │       ├── T9-2025-04-25T181354233848.json
+│   │       ├── T9-2025-04-25T181354234245.json
+│   │       ├── T9-2025-04-25T181354234363.json
+│   │       ├── T9-2025-04-25T183052811423.json
+│   │       ├── T9-2025-04-25T183052811975.json
+│   │       ├── T9-2025-04-25T183052812119.json
+│   │       ├── T9-2025-04-25T184221625685.json
+│   │       ├── T9-2025-04-25T184221626620.json
+│   │       ├── T9-2025-04-25T184221626780.json
+│   │       ├── T9-2025-04-25T184221627309.json
+│   │       ├── T9-2025-04-25T184221627530.json
+│   │       ├── T9-2025-04-25T185106554716.json
+│   │       ├── T9-2025-04-25T185106555221.json
+│   │       ├── T9-2025-04-25T185106555342.json
+│   │       ├── T9-2025-04-25T185106555504.json
+│   │       ├── T9-2025-04-25T185106555583.json
+│   │       ├── T9-2025-04-25T185446612115.json
+│   │       ├── T9-2025-04-25T185446612599.json
+│   │       ├── T9-2025-04-25T185446612737.json
+│   │       ├── T9-2025-04-25T185446612923.json
+│   │       ├── T9-2025-04-25T185446613041.json
+│   │       ├── T9-2025-04-25T185446613195.json
+│   │       ├── T9-2025-04-25T232338872558.json
+│   │       ├── T9-2025-04-25T232338873059.json
+│   │       ├── T9-2025-04-25T232338873123.json
+│   │       ├── T9-2025-04-25T232338873318.json
+│   │       ├── T9-2025-04-25T232338873428.json
+│   │       ├── T9-2025-04-25T232338873690.json
+│   │       ├── T9-2025-04-25T235025965322.json
+│   │       ├── T9-2025-04-25T235025966111.json
+│   │       ├── T9-2025-04-25T235025966307.json
+│   │       ├── T9-2025-04-25T235025966672.json
+│   │       ├── T9-2025-04-25T235025966892.json
+│   │       ├── T9-2025-04-25T235025967540.json
+│   │       ├── T9-2025-04-25T235025967707.json
+│   │       ├── T9-2025-04-26T043144915806.json
+│   │       ├── T9-2025-04-26T043144916352.json
+│   │       ├── T9-2025-04-26T043144916440.json
+│   │       ├── T9-2025-04-26T043144916663.json
+│   │       ├── T9-2025-04-26T043144916726.json
+│   │       ├── T9-2025-04-26T043144917048.json
+│   │       ├── T9-2025-04-26T043144917370.json
+│   │       ├── T9-2025-04-26T050046084288.json
+│   │       ├── T9-2025-04-26T050046088051.json
+│   │       ├── T9-2025-04-26T050046088120.json
+│   │       ├── T9-2025-04-26T050046088329.json
+│   │       ├── T9-2025-04-26T050046088393.json
+│   │       ├── T9-2025-04-26T050046088679.json
+│   │       ├── T9-2025-04-26T050046088723.json
+│   │       ├── T9-2025-04-26T061559453173.json
+│   │       ├── T9-2025-04-26T061559453735.json
+│   │       ├── T9-2025-04-26T061559453832.json
+│   │       ├── T9-2025-04-26T061559453965.json
+│   │       ├── T9-2025-04-26T061559454016.json
+│   │       ├── T9-2025-04-26T061559454636.json
+│   │       ├── T9-2025-04-26T061559454692.json
+│   │       ├── T9-2025-04-26T072403760268.json
+│   │       ├── T9-2025-04-26T072403760707.json
+│   │       ├── T9-2025-04-26T072403760768.json
+│   │       ├── T9-2025-04-26T072403760910.json
+│   │       ├── T9-2025-04-26T072403760968.json
+│   │       ├── T9-2025-04-26T072403761537.json
+│   │       ├── T9-2025-04-26T072403761603.json
+│   │       ├── T9-2025-04-27T020910589421.json
+│   │       ├── T9-2025-04-27T020910597259.json
+│   │       ├── T9-2025-04-27T020910597807.json
+│   │       ├── T9-2025-04-27T020910599242.json
+│   │       ├── T9-2025-04-27T020910599541.json
+│   │       ├── T9-2025-04-27T020910604629.json
+│   │       └── T9-2025-04-27T020910604927.json
+│   ├── memory
+│   │   ├── agent_alpha.json
+│   │   ├── agent_beta.json
+│   │   ├── command_log.json
+│   │   ├── crawler_parsed
+│   │   ├── guardian_watch.json
+│   │   ├── loaders
+│   │   │   ├── __pycache__
+│   │   │   └── fork_loader.py
+│   │   ├── memory_cores
+│   │   │   ├── agent_alpha_core.json
+│   │   │   ├── agent_gamma_core.json
+│   │   │   ├── archivist_memory_core.json
+│   │   │   ├── commander_core.json
+│   │   │   ├── commander_memory_core.json
+│   │   │   ├── crawler_memory_core.json
+│   │   │   └── guardian_memory_core.json
+│   │   ├── trace9_agent_alpha.json
+│   │   ├── trace9_agent_beta.json
+│   │   └── trace9_agent_gamma.json
+│   ├── metafork_loader.py
+│   ├── metafork_loader.py│  
+│   ├── models
+│   │   └── __init__.py
+│   ├── note_memory_patch.py
+│   ├── omnipath.db
+│   ├── omnipath_system_snapshot.txt
+│   ├── output_links.txt
+│   ├── routes
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-312.pyc
+│   │   │   └── agents.cpython-312.pyc
+│   │   └── agents.py
+│   ├── status_api.py
+│   ├── task_memory_patch.py
+│   ├── test_agent_core.py
+│   ├── tools
+│   │   └── memory_replay.py
+│   ├── trace9
+│   │   └── trace9_core.py
+│   └── utils
+│       ├── __pycache__
+│       │   ├── helpers.cpython-312.pyc
+│       │   └── timeutils.cpython-312.pyc
+│       ├── helpers.py
+│       └── timeutils.py
+├── command_notes.txt
+├── config
+│   ├── archivist_checklist.json
+│   ├── commander_checklist.json
+│   └── guardian_checklist.json
+├── events
+│   └── event_bus.json
+├── file_snapshot.txt
+├── forkalpha_memory.json
+├── forkbeta_memory.json
+├── frontend
+│   ├── .gitignore
+│   ├── README.md
+│   ├── node_modules
+│   │   ├── .bin
+│   │   │   ├── acorn -> ../acorn/bin/acorn
+│   │   │   ├── ansi-html -> ../ansi-html/bin/ansi-html
+│   │   │   ├── autoprefixer -> ../autoprefixer/bin/autoprefixer
+│   │   │   ├── browserslist -> ../browserslist/cli.js
+│   │   │   ├── css-blank-pseudo -> ../css-blank-pseudo/dist/cli.cjs
+│   │   │   ├── css-has-pseudo -> ../css-has-pseudo/dist/cli.cjs
+│   │   │   ├── css-prefers-color-scheme -> ../css-prefers-color-scheme/dist/cli.cjs
+│   │   │   ├── cssesc -> ../cssesc/bin/cssesc
+│   │   │   ├── detect -> ../detect-port-alt/bin/detect-port
+│   │   │   ├── detect-port -> ../detect-port-alt/bin/detect-port
+│   │   │   ├── ejs -> ../ejs/bin/cli.js
+│   │   │   ├── escodegen -> ../escodegen/bin/escodegen.js
+│   │   │   ├── esgenerate -> ../escodegen/bin/esgenerate.js
+│   │   │   ├── eslint -> ../eslint/bin/eslint.js
+│   │   │   ├── esparse -> ../esprima/bin/esparse.js
+│   │   │   ├── esvalidate -> ../esprima/bin/esvalidate.js
+│   │   │   ├── he -> ../he/bin/he
+│   │   │   ├── html-minifier-terser -> ../html-minifier-terser/cli.js
+│   │   │   ├── import-local-fixture -> ../import-local/fixtures/cli.js
+│   │   │   ├── is-docker -> ../is-docker/cli.js
+│   │   │   ├── jake -> ../jake/bin/cli.js
+│   │   │   ├── jest -> ../jest/bin/jest.js
+│   │   │   ├── jiti -> ../jiti/bin/jiti.js
+│   │   │   ├── js-yaml -> ../js-yaml/bin/js-yaml.js
+│   │   │   ├── jsesc -> ../jsesc/bin/jsesc
+│   │   │   ├── json5 -> ../json5/lib/cli.js
+│   │   │   ├── loose-envify -> ../loose-envify/cli.js
+│   │   │   ├── lz-string -> ../lz-string/bin/bin.js
+│   │   │   ├── mime -> ../mime/cli.js
+│   │   │   ├── mkdirp -> ../mkdirp/bin/cmd.js
+│   │   │   ├── multicast-dns -> ../multicast-dns/cli.js
+│   │   │   ├── nanoid -> ../nanoid/bin/nanoid.cjs
+│   │   │   ├── node-which -> ../which/bin/node-which
+│   │   │   ├── parser -> ../@babel/parser/bin/babel-parser.js
+│   │   │   ├── react-scripts -> ../react-scripts/bin/react-scripts.js
+│   │   │   ├── regjsparser -> ../regjsparser/bin/parser
+│   │   │   ├── resolve -> ../resolve/bin/resolve
+│   │   │   ├── rimraf -> ../rimraf/bin.js
+│   │   │   ├── rollup -> ../rollup/dist/bin/rollup
+│   │   │   ├── semver -> ../semver/bin/semver.js
+│   │   │   ├── sucrase -> ../sucrase/bin/sucrase
+│   │   │   ├── sucrase-node -> ../sucrase/bin/sucrase-node
+│   │   │   ├── svgo -> ../svgo/bin/svgo
+│   │   │   ├── tailwind -> ../tailwindcss/lib/cli.js
+│   │   │   ├── tailwindcss -> ../tailwindcss/lib/cli.js
+│   │   │   ├── terser -> ../terser/bin/terser
+│   │   │   ├── tsc -> ../typescript/bin/tsc
+│   │   │   ├── tsserver -> ../typescript/bin/tsserver
+│   │   │   ├── update-browserslist-db -> ../update-browserslist-db/cli.js
+│   │   │   ├── uuid -> ../uuid/dist/bin/uuid
+│   │   │   ├── webpack -> ../webpack/bin/webpack.js
+│   │   │   └── webpack-dev-server -> ../webpack-dev-server/bin/webpack-dev-server.js
+│   │   ├── .cache
+│   │   │   ├── .eslintcache
+│   │   │   ├── babel-loader
+│   │   │   └── default-development
+│   │   ├── .package-lock.json
+│   │   ├── @adobe
+│   │   │   └── css-tools
+│   │   ├── @alloc
+│   │   │   └── quick-lru
+│   │   ├── @ampproject
+│   │   │   └── remapping
+│   │   ├── @babel
+│   │   │   ├── code-frame
+│   │   │   ├── compat-data
+│   │   │   ├── core
+│   │   │   ├── eslint-parser
+│   │   │   ├── generator
+│   │   │   ├── helper-annotate-as-pure
+│   │   │   ├── helper-compilation-targets
+│   │   │   ├── helper-create-class-features-plugin
+│   │   │   ├── helper-create-regexp-features-plugin
+│   │   │   ├── helper-define-polyfill-provider
+│   │   │   ├── helper-member-expression-to-functions
+│   │   │   ├── helper-module-imports
+│   │   │   ├── helper-module-transforms
+│   │   │   ├── helper-optimise-call-expression
+│   │   │   ├── helper-plugin-utils
+│   │   │   ├── helper-remap-async-to-generator
+│   │   │   ├── helper-replace-supers
+│   │   │   ├── helper-skip-transparent-expression-wrappers
+│   │   │   ├── helper-string-parser
+│   │   │   ├── helper-validator-identifier
+│   │   │   ├── helper-validator-option
+│   │   │   ├── helper-wrap-function
+│   │   │   ├── helpers
+│   │   │   ├── parser
+│   │   │   ├── plugin-bugfix-firefox-class-in-computed-class-key
+│   │   │   ├── plugin-bugfix-safari-class-field-initializer-scope
+│   │   │   ├── plugin-bugfix-safari-id-destructuring-collision-in-function-expression
+│   │   │   ├── plugin-bugfix-v8-spread-parameters-in-optional-chaining
+│   │   │   ├── plugin-bugfix-v8-static-class-fields-redefine-readonly
+│   │   │   ├── plugin-proposal-class-properties
+│   │   │   ├── plugin-proposal-decorators
+│   │   │   ├── plugin-proposal-nullish-coalescing-operator
+│   │   │   ├── plugin-proposal-numeric-separator
+│   │   │   ├── plugin-proposal-optional-chaining
+│   │   │   ├── plugin-proposal-private-methods
+│   │   │   ├── plugin-proposal-private-property-in-object
+│   │   │   ├── plugin-syntax-async-generators
+│   │   │   ├── plugin-syntax-bigint
+│   │   │   ├── plugin-syntax-class-properties
+│   │   │   ├── plugin-syntax-class-static-block
+│   │   │   ├── plugin-syntax-decorators
+│   │   │   ├── plugin-syntax-flow
+│   │   │   ├── plugin-syntax-import-assertions
+│   │   │   ├── plugin-syntax-import-attributes
+│   │   │   ├── plugin-syntax-import-meta
+│   │   │   ├── plugin-syntax-json-strings
+│   │   │   ├── plugin-syntax-jsx
+│   │   │   ├── plugin-syntax-logical-assignment-operators
+│   │   │   ├── plugin-syntax-nullish-coalescing-operator
+│   │   │   ├── plugin-syntax-numeric-separator
+│   │   │   ├── plugin-syntax-object-rest-spread
+│   │   │   ├── plugin-syntax-optional-catch-binding
+│   │   │   ├── plugin-syntax-optional-chaining
+│   │   │   ├── plugin-syntax-private-property-in-object
+│   │   │   ├── plugin-syntax-top-level-await
+│   │   │   ├── plugin-syntax-typescript
+│   │   │   ├── plugin-syntax-unicode-sets-regex
+│   │   │   ├── plugin-transform-arrow-functions
+│   │   │   ├── plugin-transform-async-generator-functions
+│   │   │   ├── plugin-transform-async-to-generator
+│   │   │   ├── plugin-transform-block-scoped-functions
+│   │   │   ├── plugin-transform-block-scoping
+│   │   │   ├── plugin-transform-class-properties
+│   │   │   ├── plugin-transform-class-static-block
+│   │   │   ├── plugin-transform-classes
+│   │   │   ├── plugin-transform-computed-properties
+│   │   │   ├── plugin-transform-destructuring
+│   │   │   ├── plugin-transform-dotall-regex
+│   │   │   ├── plugin-transform-duplicate-keys
+│   │   │   ├── plugin-transform-duplicate-named-capturing-groups-regex
+│   │   │   ├── plugin-transform-dynamic-import
+│   │   │   ├── plugin-transform-exponentiation-operator
+│   │   │   ├── plugin-transform-export-namespace-from
+│   │   │   ├── plugin-transform-flow-strip-types
+│   │   │   ├── plugin-transform-for-of
+│   │   │   ├── plugin-transform-function-name
+│   │   │   ├── plugin-transform-json-strings
+│   │   │   ├── plugin-transform-literals
+│   │   │   ├── plugin-transform-logical-assignment-operators
+│   │   │   ├── plugin-transform-member-expression-literals
+│   │   │   ├── plugin-transform-modules-amd
+│   │   │   ├── plugin-transform-modules-commonjs
+│   │   │   ├── plugin-transform-modules-systemjs
+│   │   │   ├── plugin-transform-modules-umd
+│   │   │   ├── plugin-transform-named-capturing-groups-regex
+│   │   │   ├── plugin-transform-new-target
+│   │   │   ├── plugin-transform-nullish-coalescing-operator
+│   │   │   ├── plugin-transform-numeric-separator
+│   │   │   ├── plugin-transform-object-rest-spread
+│   │   │   ├── plugin-transform-object-super
+(Content truncated due to size limit. Use page ranges or line ranges to read remaining content)
